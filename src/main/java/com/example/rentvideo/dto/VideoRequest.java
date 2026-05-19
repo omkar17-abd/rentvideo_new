@@ -1,0 +1,11 @@
+package com.example.rentvideo.dto;
+
+import lombok.Data;
+
+@Data
+public class VideoRequest {
+
+    private String title;
+    private String director;
+    private String genre;
+}
