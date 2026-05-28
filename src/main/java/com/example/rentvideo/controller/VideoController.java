@@ -1,32 +1,61 @@
-package com.example.rentvideo.controller;
+package com.rentvideo.controller;
 
-import com.example.rentvideo.dto.VideoRequest;
-import com.example.rentvideo.entity.Video;
-import com.example.rentvideo.service.VideoService;
+import com.rentvideo.entity.Video;
+import com.rentvideo.service.VideoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/videos")
+@RequestMapping("/api/videos")
 @RequiredArgsConstructor
 public class VideoController {
 
     private final VideoService videoService;
 
     @GetMapping
-    public List<Video> getAllVideos() {
-        return videoService.getAll();
+    public ResponseEntity<List<Video>> getAllVideos() {
+
+        return ResponseEntity.ok(videoService.getAllVideos());
     }
 
-    @PostMapping("/admin")
-    public Video createVideo(@RequestBody VideoRequest request) {
-        return videoService.create(request);
+    @GetMapping("/{id}")
+    public ResponseEntity<Video> getVideoById(
+            @PathVariable Long id
+    ) {
+
+        return ResponseEntity.ok(videoService.getVideoById(id));
     }
 
-    @DeleteMapping("/admin/{id}")
-    public void deleteVideo(@PathVariable Long id) {
-        videoService.delete(id);
+    @PostMapping
+    public ResponseEntity<Video> createVideo(
+            @RequestBody Video video
+    ) {
+
+        return ResponseEntity.ok(videoService.createVideo(video));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Video> updateVideo(
+            @PathVariable Long id,
+            @RequestBody Video video
+    ) {
+
+        return ResponseEntity.ok(
+                videoService.updateVideo(id, video)
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteVideo(
+            @PathVariable Long id
+    ) {
+
+        videoService.deleteVideo(id);
+
+        return ResponseEntity.ok("Video deleted successfully");
     }
 }
+```

@@ -1,5 +1,8 @@
-package com.example.rentvideo.exception;
+package com.rentvideo.exception;
 
-public class ResourceNotFoundException {
-    
+public class ResourceNotFoundException extends RuntimeException {
+
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
 }

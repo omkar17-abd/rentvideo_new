@@ -1,8 +1,8 @@
-package com.example.rentvideo.service;
+package com.rentvideo.service;
 
-import com.example.rentvideo.dto.VideoRequest;
-import com.example.rentvideo.entity.Video;
-import com.example.rentvideo.repository.VideoRepository;
+import com.rentvideo.entity.Video;
+import com.rentvideo.exception.ResourceNotFoundException;
+import com.rentvideo.repository.VideoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,22 +14,41 @@ public class VideoService {
 
     private final VideoRepository videoRepository;
 
-    public Video create(VideoRequest request) {
+    public List<Video> getAllVideos() {
 
-        Video video = new Video();
+        return videoRepository.findAll();
+    }
 
-        video.setTitle(request.getTitle());
-        video.setDirector(request.getDirector());
-        video.setGenre(request.getGenre());
+    public Video getVideoById(Long id) {
+
+        return videoRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Video not found"
+                        ));
+    }
+
+    public Video createVideo(Video video) {
 
         return videoRepository.save(video);
     }
 
-    public List<Video> getAll() {
-        return videoRepository.findAll();
+    public Video updateVideo(Long id, Video updatedVideo) {
+
+        Video video = getVideoById(id);
+
+        video.setTitle(updatedVideo.getTitle());
+        video.setDirector(updatedVideo.getDirector());
+        video.setGenre(updatedVideo.getGenre());
+        video.setAvailable(updatedVideo.isAvailable());
+
+        return videoRepository.save(video);
     }
 
-    public void delete(Long id) {
-        videoRepository.deleteById(id);
+    public void deleteVideo(Long id) {
+
+        Video video = getVideoById(id);
+
+        videoRepository.delete(video);
     }
 }

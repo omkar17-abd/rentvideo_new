@@ -1,13 +1,21 @@
-package com.example.rentvideo.dto;
+package com.rentvideo.dto;
 
-import lombok.Data;
+import com.rentvideo.entity.Role;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class RegisterRequest {
 
     private String email;
+
     private String password;
+
     private String firstName;
+
     private String lastName;
-    private String role;
+
+    private Role role;
 }
+```

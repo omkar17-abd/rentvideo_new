@@ -1,20 +1,34 @@
-package com.example.rentvideo.controller;
+package com.rentvideo.controller;
 
-import com.example.rentvideo.dto.RegisterRequest;
-import com.example.rentvideo.entity.User;
-import com.example.rentvideo.service.UserService;
+import com.rentvideo.dto.AuthRequest;
+import com.rentvideo.dto.AuthResponse;
+import com.rentvideo.dto.RegisterRequest;
+import com.rentvideo.service.AuthService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final UserService userService;
+    private final AuthService authService;
 
     @PostMapping("/register")
-    public User register(@RequestBody RegisterRequest request) {
-        return userService.register(request);
+    public ResponseEntity<AuthResponse> register(
+            @RequestBody RegisterRequest request
+    ) {
+
+        return ResponseEntity.ok(authService.register(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(
+            @RequestBody AuthRequest request
+    ) {
+
+        return ResponseEntity.ok(authService.login(request));
     }
 }
+```

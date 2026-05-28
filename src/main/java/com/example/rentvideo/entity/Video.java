@@ -1,4 +1,4 @@
-package com.example.rentvideo.entity;
+package com.rentvideo.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -8,6 +8,7 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Video {
 
     @Id
@@ -22,3 +23,4 @@ public class Video {
 
     private boolean available = true;
 }
+```
